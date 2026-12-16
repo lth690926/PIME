@@ -110,14 +110,21 @@ public:
 
 	void setCandFontName(std::wstring candFontName) {
 		candFontName_ = candFontName;
+		updateFont_ = true;
 	}
 
 	int candFontSize() {
 		return candFontSize_;
 	}
 
+	// vertical offset of the candidate window, in millimetres
+	void setCandOffsetY(int candOffsetY) {
+		candOffsetY_ = candOffsetY;
+	}
+
 	void setCandFontSize(int candFontSize) {
 		candFontSize_ = candFontSize;
+		updateFont_ = true;
 	}
 
 	bool showingCandidates() {
@@ -146,8 +153,8 @@ private:
 	void updateLangButtons(); // update status of language bar buttons
 
 	void createCandidateWindow(Ime::EditSession* session);
-	HFONT createFont(UINT dpi) const;
-	void updateWindowFont(Ime::ImeWindow* window, Ime::EditSession* session) const;
+	int candFontHeight();
+	HFONT createFont();
 
 	void closeClient();
 
@@ -159,11 +166,13 @@ private:
 	std::vector<std::wstring> candidates_; // current candidate list
 	std::unique_ptr<Ime::MessageWindow> messageWindow_;
 	UINT messageTimerId_;
+	bool updateFont_;
 	int candPerRow_;
 	std::wstring selKeys_;
 	bool candUseCursor_;
 	std::wstring candFontName_;
 	int candFontSize_;
+	int candOffsetY_;
 
 	HMENU popupMenu_{nullptr};
 

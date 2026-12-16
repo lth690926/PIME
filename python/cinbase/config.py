@@ -35,6 +35,8 @@ class CinBaseConfig:
 
     def __init__(self):
         self.candPerRow = 3
+        self.candOffsetEnabled = False
+        self.candOffsetMm = 5
         self.defaultEnglish = False
         self.defaultFullSpace = False
         self.disableOnStartup = False
@@ -153,6 +155,7 @@ class CinBaseConfig:
         self.candPerPage = _to_int(getattr(self, "candPerPage", 9), 9, min_val=1, max_val=10)
         self.candPerRow = _to_int(getattr(self, "candPerRow", 1), 1, min_val=1, max_val=10)
         self.fontSize = _to_int(getattr(self, "fontSize", DEF_FONT_SIZE), DEF_FONT_SIZE, min_val=6, max_val=200)
+        self.candOffsetMm = _to_int(getattr(self, "candOffsetMm", 5), 5, min_val=0, max_val=50)
         self.candMaxItems = _to_int(getattr(self, "candMaxItems", 100), 100, min_val=10, max_val=10000)
         self.messageDurationTime = _to_int(getattr(self, "messageDurationTime", 3), 3, min_val=1)
 

@@ -3166,6 +3166,7 @@ class CinBase:
         cbTS.customizeUI(candFontSize = cfg.fontSize,
                         candFontName = 'MingLiu',
                         candPerRow = cfg.candPerRow,
+                        candOffsetY = cfg.candOffsetMm if cfg.candOffsetEnabled else 0,
                         candUseCursor = cfg.cursorCandList)
 
         # 設定選字按鍵 (123456..., asdf.... 等)

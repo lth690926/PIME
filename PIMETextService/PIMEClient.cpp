@@ -112,6 +112,9 @@ void Client::updateUI(json& data) {
 		else if (value.is_number_integer() && name == "candFontSize") {
 			textService_->setCandFontSize(value.get<int>());
 		}
+		else if (value.is_number_integer() && name == "candOffsetY") {
+			textService_->setCandOffsetY(value.get<int>());
+		}
 		else if (value.is_number_integer() && name == "candPerRow") {
 			textService_->setCandPerRow(value.get<int>());
 		}

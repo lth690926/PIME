@@ -3,6 +3,8 @@
     "keyboardLayout": 0,
     "defaultEnglish": false,
     "candPerRow": 1,
+    "candOffsetEnabled": true,
+    "candOffsetMm": 5,
     "easySymbolsWithShift": false,
     "candPerPage": 6,
     "defaultFullSpace": false,

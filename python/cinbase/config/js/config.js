@@ -338,7 +338,7 @@ function checkDataFormat(checkData, checkType, elementId, dataDesc) {
                 }
                 break;
             case "3":
-                if (! /^[A-Za-z\d]+ .{1,40}$/.test(data_array[i])) {
+                if (! /^[A-Za-z\d;,.\/]+ .{1,40}$/.test(data_array[i])) {
                     if (!(data_array.length == 1 && data_array[0].length == 0))
                     {
                         errorState = true;
@@ -467,6 +467,7 @@ function pageReady() {
     }
     $("#candMaxItems").TouchSpin({min:100, max:10000});
     $("#fontSize").TouchSpin({min:6, max:200});
+    $("#candOffsetMm").TouchSpin({min:0, max:50});
 
     var selWhichShift = [
         "左右兩邊都使用",
